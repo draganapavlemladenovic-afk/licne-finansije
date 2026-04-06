@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lični finansije</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Lični finansije</h1>
+      <p class="subtitle">Praćenje prihoda i rashoda</p>
+    </header>
+    <nav class="tabs" role="tablist" aria-label="Nivo pregleda">
+      <button type="button" class="tab is-active" data-view="daily" role="tab" aria-selected="true">Dnevno</button>
+      <button type="button" class="tab" data-view="monthly" role="tab" aria-selected="false">Mesečno</button>
+      <button type="button" class="tab" data-view="yearly" role="tab" aria-selected="false">Godišnje</button>
+    </nav>
+    <section class="panel form-panel">
+      <h2>Nova transakcija</h2>
+      <form id="tx-form" class="tx-form">
+        <div class="field-row">
+          <label class="field">
+            <span>Tip</span>
+            <select name="kind" id="tx-kind" required>
+              <option value="income">Prihod</option>
+              <option value="expense">Rashod</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Iznos (RSD)</span>
+            <input type="number" name="amount" id="tx-amount" min="0" step="0.01" required placeholder="0">
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Kategorija</span>
+            <input type="text" name="category" id="tx-category" list="categories" placeholder="npr. plata, hrana">
+            <datalist id="categories"></datalist>
+          </label>
+          <label class="field">
+            <span>Datum</span>
+            <input type="date" name="date" id="tx-date" required>
+          </label>
+        </div>
+        <label class="field full">
+          <span>Napomena (opciono)</span>
+          <input type="text" name="note" id="tx-note" placeholder="Kratak opis">
+        </label>
+        <button type="submit" class="btn primary">Dodaj</button>
+      </form>
+    </section>
+    <section class="panel settings-panel">
+      <h2>Budžet i kurs EUR</h2>
+      <div class="field-row">
+        <label class="field">
+          <span>Kurs EUR (RSD)</span>
+          <input type="number" id="eur-rate" min="1" step="0.01" placeholder="117.0">
+        </label>
+        <label class="field">
+          <span>Mesečni budžet (RSD)</span>
+          <input type="number" id="monthly-budget" min="0" step="0.01" placeholder="0">
+        </label>
+      </div>
+      <button type="button" class="btn ghost" id="save-settings">Sačuvaj podešavanja</button>
+      <p id="settings-msg" class="empty hidden">Podešavanja su sačuvana.</p>
+    </section>
+    <section id="view-daily" class="view is-visible">
+      <div class="toolbar">
+        <label class="field inline">
+          <span>Datum</span>
+          <input type="date" id="daily-date">
+        </label>
+      </div>
+      <div class="summary-cards">
+        <div class="card income">
+          <span class="card-label">Prihodi</span>
+          <span class="card-value" id="daily-income">0</span>
+        </div>
+        <div class="card expense">
+          <span class="card-label">Rashodi</span>
+          <span class="card-value" id="daily-expense">0</span>
+        </div>
+        <div class="card balance">
+          <span class="card-label">Saldo</span>
+          <span class="card-value" id="daily-balance">0</span>
+        </div>
+      </div>
+      <p id="daily-eur-info" class="conversion-info">Saldo u EUR: 0</p>
+      <h3>Transakcije za dan</h3>
+      <ul id="daily-list" class="tx-list"></ul>
+      <p id="daily-empty" class="empty hidden">Nema transakcija za ovaj dan.</p>
+    </section>
+    <section id="view-monthly" class="view">
+      <div class="toolbar">
+        <label class="field inline">
+          <span>Mesec</span>
+          <input type="month" id="monthly-month">
+        </label>
+      </div>
+      <div class="summary-cards">
+        <div class="card income">
+          <span class="card-label">Prihodi</span>
+          <span class="card-value" id="monthly-income">0</span>
+        </div>
+        <div class="card expense">
+          <span class="card-label">Rashodi</span>
+          <span class="card-value" id="monthly-expense">0</span>
+        </div>
+        <div class="card balance">
+          <span class="card-label">Saldo</span>
+          <span class="card-value" id="monthly-balance">0</span>
+        </div>
+      </div>
+      <p id="monthly-eur-info" class="conversion-info">Rashodi u EUR: 0</p>
+      <p id="monthly-budget-status" class="budget-status hidden"></p>
+      <h3>Po danima</h3>
+      <div id="monthly-by-day" class="bar-list"></div>
+      <h3>Po kategorijama (rashodi)</h3>
+      <div id="monthly-by-cat" class="bar-list"></div>
+      <p id="monthly-empty" class="empty hidden">Nema podataka za ovaj mesec.</p>
+    </section>
+    <section id="view-yearly" class="view">
+      <div class="toolbar">
+        <label class="field inline">
+          <span>Godina</span>
+          <input type="number" id="yearly-year" min="2000" max="2100" step="1">
+        </label>
+      </div>
+      <div class="summary-cards">
+        <div class="card income">
+          <span class="card-label">Prihodi</span>
+          <span class="card-value" id="yearly-income">0</span>
+        </div>
+        <div class="card expense">
+          <span class="card-label">Rashodi</span>
+          <span class="card-value" id="yearly-expense">0</span>
+        </div>
+        <div class="card balance">
+          <span class="card-label">Saldo</span>
+          <span class="card-value" id="yearly-balance">0</span>
+        </div>
+      </div>
+      <p id="yearly-eur-info" class="conversion-info">Saldo u EUR: 0</p>
+      <h3>Po mesecima</h3>
+      <div id="yearly-by-month" class="bar-list"></div>
+      <p id="yearly-empty" class="empty hidden">Nema podataka za ovu godinu.</p>
+    </section>
+    <footer class="footer">
+      <button type="button" class="btn ghost" id="export-btn">Izvezi JSON</button>
+      <label class="btn ghost file-btn">
+        Uvezi JSON
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </label>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
