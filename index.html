@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lični finansije</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .storage-note {
+      margin-top: 1.2rem;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #8b9aaf;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .storage-warn {
+      color: #f07178;
+      background: rgba(240, 113, 120, 0.1);
+      border-color: rgba(240, 113, 120, 0.25);
+    }
+  </style>
 </head>
 <body>
   <div class="app">
@@ -154,6 +171,10 @@
         <input type="file" id="import-file" accept=".json,application/json" hidden>
       </label>
     </footer>
+    <p class="storage-note" id="storage-note">
+      Podaci se čuvaju samo u ovom pregledaču na ovom uređaju. Link sa GitHuba i link na računaru (localhost) imaju odvojena pamćenja — unosi se ne mešaju. Za rezervnu kopiju koristi „Izvezi JSON“.
+    </p>
+    <p class="storage-note storage-warn hidden" id="storage-warn"></p>
   </div>
   <script src="app.js"></script>
 </body>
